@@ -18,6 +18,7 @@ load_dotenv()
 from database import init_database
 from ai import init_groq_client
 from moderation import process_message
+from keep_alive import start_web_server
 
 
 class ModerationBot(commands.Bot):
@@ -39,6 +40,9 @@ class ModerationBot(commands.Bot):
     async def setup_hook(self) -> None:
         """Se ejecuta antes de que el bot esté listo."""
         print("🔧 Inicializando componentes...")
+        
+        # Inicializar servidor web para keep-alive
+        await start_web_server()
         
         # Inicializar base de datos
         await init_database()
