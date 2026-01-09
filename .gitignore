@@ -1,0 +1,19 @@
+# Variables de entorno (NUNCA subir)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+
+# Base de datos local
+*.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
